@@ -1,4 +1,4 @@
-const books = require("../services/bookService");
+import * as books from "../services/bookService.js";
 
 const missing = res => res.status(404).json({
     error: "Không tìm thấy sách"
@@ -60,4 +60,4 @@ async function remove(req, res) {
     res.status(204).end();
 }
 
-module.exports = { list, find, create, update, remove };
+export { list, find, create, update, remove };

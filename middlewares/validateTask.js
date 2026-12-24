@@ -58,4 +58,4 @@ function validateUpdate(req, res, next) {
     next();
 }
 
-module.exports = { validateCreate, validateUpdate };
+export { validateCreate, validateUpdate };

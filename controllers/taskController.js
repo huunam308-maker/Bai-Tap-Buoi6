@@ -1,4 +1,4 @@
-const tasks = require("../services/taskService");
+import * as tasks from "../services/taskService.js";
 
 const missing = res => res.status(404).json({
     error: "Không tìm thấy công việc"
@@ -37,10 +37,7 @@ async function find(req, res) {
 async function create(req, res) {
     const { title, priority } = req.body;
 
-    const task = await tasks.create(
-        title.trim(),
-        priority
-    );
+    const task = await tasks.create(title.trim(), priority);
 
     res.status(201).json(task);
 }
@@ -73,9 +70,7 @@ async function update(req, res) {
         data.title = data.title.trim();
     }
 
-    const updatedTask = await tasks.update(id, data);
-
-    res.json(updatedTask);
+    res.json(await tasks.update(id, data));
 }
 
 async function remove(req, res) {
@@ -93,8 +88,7 @@ async function remove(req, res) {
     }
 
     await tasks.remove(id);
-
     res.status(204).end();
 }
 
-module.exports = { list, find, create, update, remove };
+export { list, find, create, update, remove };

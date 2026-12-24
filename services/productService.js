@@ -43,7 +43,6 @@ function create(data) {
     };
 
     products.push(product);
-
     return product;
 }
 
@@ -55,7 +54,6 @@ function update(id, data) {
     }
 
     Object.assign(product, data);
-
     return product;
 }
 
@@ -67,11 +65,10 @@ function remove(id) {
     }
 
     products.splice(index, 1);
-
     return true;
 }
 
-module.exports = {
+export {
     list,
     find,
     existsCode,

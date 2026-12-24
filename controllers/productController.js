@@ -1,4 +1,4 @@
-const products = require("../services/productService");
+import * as products from "../services/productService.js";
 
 const missing = res => res.status(404).json({
     error: "Không tìm thấy sản phẩm"
@@ -63,9 +63,7 @@ async function update(req, res) {
         });
     }
 
-    const updatedProduct = await products.update(id, data);
-
-    res.json(updatedProduct);
+    res.json(await products.update(id, data));
 }
 
 async function remove(req, res) {
@@ -78,4 +76,4 @@ async function remove(req, res) {
     res.status(204).end();
 }
 
-module.exports = { list, find, create, update, remove };
+export { list, find, create, update, remove };

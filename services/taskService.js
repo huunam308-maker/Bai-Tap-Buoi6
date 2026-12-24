@@ -32,7 +32,6 @@ function update(id, data) {
     }
 
     Object.assign(task, data);
-
     return task;
 }
 
@@ -47,4 +46,4 @@ function remove(id) {
     return true;
 }
 
-module.exports = { list, find, create, update, remove };
+export { list, find, create, update, remove };

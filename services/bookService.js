@@ -1,4 +1,4 @@
-const { v4: uuidv4 } = require("uuid");
+import { v4 as uuidv4 } from "uuid";
 
 const books = [];
 
@@ -41,4 +41,4 @@ function remove(id) {
     return true;
 }
 
-module.exports = { list, find, create, update, remove };
+export { list, find, create, update, remove };
